@@ -1,17 +1,27 @@
 # minutes to hours:
+def ask_time(prompt):
+    while True:
+        try:
+            value = int(input(prompt))
+        except ValueError:
+            print("Not a number, try again")
+            continue
+        if value < 0:
+            print("Number must be 0 or more")
+            continue
+        return value
 
-min = int(input("How much minutes? :"))
+
+def calc_time(total):
+    return total // 60, total % 60
 
 
-def calcTime(total):
-    hours = min // 60
-    minutes = min % 60
-    return hours, minutes
+minutes = ask_time("How many minutes? :")
 
 
-h, m = calcTime(min)
+h, m = calc_time(minutes)
 
-print(f"In {min} minutes is {h} hours and {m} minutes")
+print(f"{minutes} minutes is {h} hours and {m} minutes")
 
 # Simple calculator:
 
@@ -34,7 +44,7 @@ def calc(first, second):
         print(f"{first} // {second} = {first // second}")
         print(f"{first} % {second} = {first % second}")
     except ZeroDivisionError:
-        print("Cant divide by zero")
+        print("Can't divide by zero")
 
 
 first_num = ask_number("First number is: ")
